@@ -148,40 +148,39 @@ export default function LandingView({
   return (
     <div className="min-h-screen bg-[#060911] text-slate-100 font-sans pb-16 selection:bg-lime-400 selection:text-slate-950">
       <header className="bg-[#0b101d]/95 border-b border-slate-800/80 sticky top-0 z-30 backdrop-blur-md">
-        <div className="max-w-4xl mx-auto px-3.5 py-3 flex items-center justify-between gap-2">
+        <div className="max-w-4xl mx-auto px-3.5 py-3 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
             <img
               src="/favicon.svg"
               alt="Logo Liga Futsal Pondok"
               className="w-9 h-9 rounded-xl shadow-lg shadow-emerald-500/20 shrink-0"
             />
-            <div className="min-w-0">
-              <h1 className="text-sm sm:text-base font-black italic tracking-tight uppercase text-white truncate">
+            <div className="min-w-0 flex-1">
+              <h1 className="text-sm sm:text-base font-black italic tracking-tight uppercase text-white leading-tight break-words">
                 LIGA FUTSAL PONDOK
               </h1>
-              <p className="text-[10px] text-slate-400 font-medium truncate">
+              <p className="text-[11px] sm:text-[10px] text-slate-400 font-medium leading-snug">
                 Platform Klasemen & Jadwal Kompetisi Santri Multi-Pondok
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 w-full sm:w-auto">
             {authUser ? (
               <>
                 {authUser.slug && (
                   <button
                     onClick={() => onNavigate(`/${authUser.slug}`)}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-lime-400 hover:bg-lime-300 text-slate-950 text-xs font-black rounded-xl shadow transition active:scale-95"
+                    className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 bg-lime-400 hover:bg-lime-300 text-slate-950 text-xs font-black rounded-xl shadow transition active:scale-95 min-w-0"
                   >
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">Kelola: {authUser.pondokName || authUser.slug}</span>
-                    <span className="sm:hidden">Kelola</span>
+                    <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">Kelola: {authUser.pondokName || authUser.slug}</span>
                   </button>
                 )}
                 <button
                   onClick={handleLogout}
                   title="Logout"
-                  className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition"
+                  className="p-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition shrink-0"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -190,14 +189,14 @@ export default function LandingView({
               <>
                 <button
                   onClick={() => setShowLoginModal(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition active:scale-95"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 transition active:scale-95"
                 >
                   <LogIn className="w-3.5 h-3.5 text-lime-400" />
                   Login Admin
                 </button>
                 <button
                   onClick={() => setShowRegisterModal(true)}
-                  className="flex items-center gap-1 px-3 py-1.5 bg-lime-400 hover:bg-lime-300 text-slate-950 text-xs font-black rounded-xl shadow-lg shadow-lime-400/20 transition active:scale-95"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-1 px-3 py-1.5 bg-lime-400 hover:bg-lime-300 text-slate-950 text-xs font-black rounded-xl shadow-lg shadow-lime-400/20 transition active:scale-95"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Daftar Pondok

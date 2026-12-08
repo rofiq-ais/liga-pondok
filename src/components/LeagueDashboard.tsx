@@ -662,8 +662,8 @@ export default function LeagueDashboard({
   return (
     <div className="min-h-screen bg-[#060911] text-slate-100 font-sans pb-24 selection:bg-lime-400 selection:text-slate-950">
       <header className="no-print bg-[#0b101d]/95 border-b border-slate-800/80 sticky top-0 z-30 backdrop-blur-md">
-        <div className="max-w-3xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="max-w-3xl mx-auto px-3 py-2.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5 min-w-0">
             <button
               onClick={() => onNavigate('/')}
               title="Daftar Pondok"
@@ -674,64 +674,69 @@ export default function LeagueDashboard({
             <img
               src="/favicon.svg"
               alt="Logo Liga Futsal"
-              className="w-9 h-9 rounded-xl shadow-lg shadow-emerald-500/20 shrink-0 hidden sm:block"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shadow-lg shadow-emerald-500/20 shrink-0"
             />
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <h1 className="text-sm sm:text-base font-black italic tracking-tight uppercase text-white truncate">
-                  {pondok?.name}
-                </h1>
-                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold uppercase shrink-0 bg-emerald-950 text-emerald-400 border border-emerald-800/60">
-                  <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse"></span>
-                  Live
-                </span>
-                {isAdmin && (
-                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-black uppercase shrink-0 bg-lime-400/15 text-lime-300 border border-lime-400/30">
-                    <ShieldCheck className="w-2.5 h-2.5" />
-                    Admin
-                  </span>
-                )}
-              </div>
-              <p className="text-[10px] text-slate-400 font-medium truncate">{displaySubtitle}</p>
+            <div className="min-w-0 flex-1">
+              <h1 className="text-sm sm:text-base font-black italic tracking-tight uppercase text-white leading-tight break-words">
+                {pondok?.name}
+              </h1>
+              <p className="text-[11px] sm:text-[10px] text-slate-400 font-medium leading-snug mt-0.5">
+                {displaySubtitle}
+              </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            {isAdmin ? (
-              <>
-                <button
-                  onClick={openSettingsModal}
-                  title="Pengaturan Liga & Poin"
-                  className="p-2 bg-slate-800/80 hover:bg-slate-700 text-lime-400 rounded-xl border border-slate-700 transition active:scale-95"
-                >
-                  <SlidersHorizontal className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={handleLogout}
-                  title="Logout Admin"
-                  className="flex items-center gap-1 px-2.5 py-2 bg-slate-800/80 hover:bg-rose-950/70 text-slate-300 hover:text-rose-300 rounded-xl border border-slate-700 text-[11px] font-bold transition active:scale-95"
-                >
-                  <LogOut className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Logout</span>
-                </button>
-              </>
-            ) : (
-              <button
-                onClick={() => setShowLoginModal(true)}
-                className="flex items-center gap-1 px-2.5 py-2 bg-slate-800/80 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 text-[11px] font-bold transition active:scale-95"
-              >
-                <LogIn className="w-3.5 h-3.5 text-lime-400" />
-                <span>Login Admin</span>
-              </button>
-            )}
+          <div className="flex items-center justify-between sm:justify-end gap-1.5 shrink-0 pt-1.5 border-t border-slate-800/60 sm:border-t-0 sm:pt-0">
+            <div className="flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-bold uppercase shrink-0 bg-emerald-950 text-emerald-400 border border-emerald-800/60">
+                <span className="w-1.5 h-1.5 rounded-full bg-lime-400 animate-pulse"></span>
+                Live
+              </span>
+              {isAdmin && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase shrink-0 bg-lime-400/15 text-lime-300 border border-lime-400/30">
+                  <ShieldCheck className="w-2.5 h-2.5" />
+                  Admin
+                </span>
+              )}
+            </div>
 
-            <button
-              onClick={fetchPondokData}
-              title="Refresh Data"
-              className="p-2 bg-slate-800/80 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition shrink-0 active:scale-95"
-            >
-              <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-lime-400' : ''}`} />
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              {isAdmin ? (
+                <>
+                  <button
+                    onClick={openSettingsModal}
+                    title="Pengaturan Liga & Poin"
+                    className="p-2 bg-slate-800/80 hover:bg-slate-700 text-lime-400 rounded-xl border border-slate-700 transition active:scale-95"
+                  >
+                    <SlidersHorizontal className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={handleLogout}
+                    title="Logout Admin"
+                    className="flex items-center gap-1 px-2.5 py-1.5 sm:py-2 bg-slate-800/80 hover:bg-rose-950/70 text-slate-300 hover:text-rose-300 rounded-xl border border-slate-700 text-[11px] font-bold transition active:scale-95"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Logout</span>
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={() => setShowLoginModal(true)}
+                  className="flex items-center gap-1 px-2.5 py-1.5 sm:py-2 bg-slate-800/80 hover:bg-slate-700 text-slate-200 rounded-xl border border-slate-700 text-[11px] font-bold transition active:scale-95"
+                >
+                  <LogIn className="w-3.5 h-3.5 text-lime-400" />
+                  <span>Login Admin</span>
+                </button>
+              )}
+
+              <button
+                onClick={fetchPondokData}
+                title="Refresh Data"
+                className="p-1.5 sm:p-2 bg-slate-800/80 hover:bg-slate-700 text-slate-300 rounded-xl border border-slate-700 transition shrink-0 active:scale-95"
+              >
+                <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin text-lime-400' : ''}`} />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -831,7 +836,7 @@ export default function LeagueDashboard({
                         ? 'KLASEMEN KESELURUHAN'
                         : `KLASEMEN ${getEditionInfo(standingsFilter).title.toUpperCase()}`}
                     </span>
-                    <h2 className="text-lg sm:text-2xl font-black italic tracking-tight text-white uppercase mt-0.5 truncate">
+                    <h2 className="text-base sm:text-2xl font-black italic tracking-tight text-white uppercase mt-0.5 leading-tight break-words">
                       {pondok?.name}
                     </h2>
                   </div>
